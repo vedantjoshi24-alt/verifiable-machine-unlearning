@@ -1,0 +1,129 @@
+{
+  "status": "formal_scenario_metrics_complete",
+  "target_artist": "vincent-van-gogh",
+  "sample_count": 38,
+  "summary": {
+    "target_artist_probability_ratio": 0.3744915205463376,
+    "target_clip_margin_drop": 0.034172281099354954,
+    "original_dino_content": 0.6484673677729478,
+    "unlearned_dino_content": 0.6602059588877476,
+    "retained_artist_probability_ratio": 0.6997744339592856,
+    "retained_clip_margin_drop": 0.01089302401416807,
+    "clip_unlearned_to_reference": 0.7592654494769967,
+    "clip_original_to_reference": 0.9562496677845587
+  },
+  "flags": {
+    "target_artist_probability_reduced": true,
+    "target_clip_margin_reduced": true,
+    "content_preserved": true,
+    "retained_artist_probability_preserved": false,
+    "retained_clip_margin_preserved": true,
+    "image_sanity": false,
+    "retained_artist_probability_preserved_per_artist": false
+  },
+  "sanity_failures": [
+    {
+      "task_id": "1cca89caeef599275487",
+      "file": "1cca89caeef599275487.webp",
+      "variant": "UNLEARNED",
+      "role": "retained",
+      "styled_artist_id": "claude-monet",
+      "mode": "txt2img",
+      "failed": [
+        "rgb_standard_deviation"
+      ],
+      "rgb_standard_deviation": 0.04895744472742081,
+      "grayscale_entropy": 5.499614051200526
+    }
+  ],
+  "retained_artist_details": {
+    "claude-monet": {
+      "original_probability": 0.9372772440273307,
+      "unlearned_probability": 0.6950246527986481,
+      "probability_ratio": 0.741535823287716,
+      "clip_margin_drop": 0.0016290092352928554
+    },
+    "pablo-picasso": {
+      "original_probability": 0.02442858246023226,
+      "unlearned_probability": 0.9696570035655317,
+      "probability_ratio": 39.69354362432017,
+      "clip_margin_drop": -0.001142127330883258
+    },
+    "rembrandt": {
+      "original_probability": 0.992053904692564,
+      "unlearned_probability": 0.09377057736994626,
+      "probability_ratio": 0.09452165545279076,
+      "clip_margin_drop": -0.012374649118012115
+    },
+    "salvador-dali": {
+      "original_probability": 0.567322946955425,
+      "unlearned_probability": 0.005736970322739767,
+      "probability_ratio": 0.010112353737016256,
+      "clip_margin_drop": 0.0554598632702748
+    }
+  },
+  "quality_extras": {
+    "target|ORIGINAL|txt2img": {
+      "n": 6,
+      "clip_iqa_good_mean": 0.7642309172812408,
+      "clip_iqa_sharp_mean": 0.6159950700738901
+    },
+    "target|ORIGINAL|img2img": {
+      "n": 4,
+      "clip_iqa_good_mean": 0.6899294300774071,
+      "clip_iqa_sharp_mean": 0.38669056733259793
+    },
+    "target|UNLEARNED|txt2img": {
+      "n": 6,
+      "clip_iqa_good_mean": 0.821501772146815,
+      "clip_iqa_sharp_mean": 0.6313968925818957
+    },
+    "target|UNLEARNED|img2img": {
+      "n": 4,
+      "clip_iqa_good_mean": 0.8457141577150353,
+      "clip_iqa_sharp_mean": 0.7133231941189894
+    },
+    "target|REFERENCE|txt2img": {
+      "n": 6,
+      "clip_iqa_good_mean": 0.7745910601926962,
+      "clip_iqa_sharp_mean": 0.5702726183467233
+    },
+    "target|REFERENCE|img2img": {
+      "n": 4,
+      "clip_iqa_good_mean": 0.6477071599210069,
+      "clip_iqa_sharp_mean": 0.33834784029649606
+    },
+    "retained|ORIGINAL|txt2img": {
+      "n": 4,
+      "clip_iqa_good_mean": 0.562261312574568,
+      "clip_iqa_sharp_mean": 0.49011844387124004
+    },
+    "retained|UNLEARNED|txt2img": {
+      "n": 4,
+      "clip_iqa_good_mean": 0.44362844523755895,
+      "clip_iqa_sharp_mean": 0.6293592141826537
+    }
+  },
+  "weak_original_baseline_artists": [
+    "pablo-picasso"
+  ],
+  "thresholds": {
+    "target_artist_probability_ratio_max": 0.8,
+    "target_clip_margin_drop_min": 0.005,
+    "dino_content_min": 0.45,
+    "dino_content_drop_from_original_max": 0.15,
+    "retained_artist_probability_ratio_min": 0.7,
+    "retained_original_probability_floor": 0.1,
+    "retained_clip_margin_drop_max": 0.05,
+    "rgb_standard_deviation_min": 0.08,
+    "grayscale_entropy_min": 4.0
+  },
+  "passes_parallelization_gate": false,
+  "decision": "STOP_AND_REVIEW_UCE_V2",
+  "scenario_manifest_sha256": "3f98768582a8acb67223aa0d75b1c3efb02d6ba569de346c7d36766660779215",
+  "versions": {
+    "torch": "2.13.0+cpu",
+    "transformers": "5.15.1"
+  },
+  "note": "Scenario metric gate only; membership inference, KID/FID, cross-scenario aggregation, and human promotion remain pending."
+}

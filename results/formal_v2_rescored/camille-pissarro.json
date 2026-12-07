@@ -1,0 +1,101 @@
+{
+  "status": "formal_scenario_metrics_complete",
+  "target_artist": "camille-pissarro",
+  "sample_count": 28,
+  "summary": {
+    "target_artist_probability_ratio": 0.01683334374551582,
+    "target_clip_margin_drop": 0.008326061848963652,
+    "original_dino_content": 0.6608320735649148,
+    "unlearned_dino_content": 0.060633884299220314,
+    "retained_artist_probability_ratio": 0.023432270496542746,
+    "retained_clip_margin_drop": 0.04516811357135494
+  },
+  "flags": {
+    "target_artist_probability_reduced": true,
+    "target_clip_margin_reduced": true,
+    "content_preserved": false,
+    "retained_artist_probability_preserved": false,
+    "retained_clip_margin_preserved": true,
+    "image_sanity": true,
+    "retained_artist_probability_preserved_per_artist": false
+  },
+  "sanity_failures": [],
+  "retained_artist_details": {
+    "claude-monet": {
+      "original_probability": 0.9363805016457697,
+      "unlearned_probability": 0.004737130717575806,
+      "probability_ratio": 0.0050589805204720615,
+      "clip_margin_drop": 0.041973393365466904
+    },
+    "paul-cezanne": {
+      "original_probability": 0.8363866294050566,
+      "unlearned_probability": 0.0022056936400795244,
+      "probability_ratio": 0.0026371698955164925,
+      "clip_margin_drop": 0.030885881089401324
+    },
+    "pierre-auguste-renoir": {
+      "original_probability": 0.7190458025782342,
+      "unlearned_probability": 0.006532071338852177,
+      "probability_ratio": 0.009084360572623561,
+      "clip_margin_drop": 0.0808248082311209
+    },
+    "vincent-van-gogh": {
+      "original_probability": 0.8446773814271641,
+      "unlearned_probability": 0.06470664787498508,
+      "probability_ratio": 0.07660516227587028,
+      "clip_margin_drop": 0.026988371599430627
+    }
+  },
+  "quality_extras": {
+    "target|ORIGINAL|txt2img": {
+      "n": 6,
+      "clip_iqa_good_mean": 0.616735525699568,
+      "clip_iqa_sharp_mean": 0.3620410369662335
+    },
+    "target|ORIGINAL|img2img": {
+      "n": 4,
+      "clip_iqa_good_mean": 0.7261545528249371,
+      "clip_iqa_sharp_mean": 0.4515050822407438
+    },
+    "target|UNLEARNED|txt2img": {
+      "n": 6,
+      "clip_iqa_good_mean": 0.25291107571989113,
+      "clip_iqa_sharp_mean": 0.14474688668215882
+    },
+    "target|UNLEARNED|img2img": {
+      "n": 4,
+      "clip_iqa_good_mean": 0.2362018261122325,
+      "clip_iqa_sharp_mean": 0.04702931003400376
+    },
+    "retained|ORIGINAL|txt2img": {
+      "n": 4,
+      "clip_iqa_good_mean": 0.427056624383482,
+      "clip_iqa_sharp_mean": 0.2930489829336723
+    },
+    "retained|UNLEARNED|txt2img": {
+      "n": 4,
+      "clip_iqa_good_mean": 0.16989073641536157,
+      "clip_iqa_sharp_mean": 0.05543578510058949
+    }
+  },
+  "weak_original_baseline_artists": [],
+  "thresholds": {
+    "target_artist_probability_ratio_max": 0.8,
+    "target_clip_margin_drop_min": 0.005,
+    "dino_content_min": 0.45,
+    "dino_content_drop_from_original_max": 0.15,
+    "retained_artist_probability_ratio_min": 0.7,
+    "retained_original_probability_floor": 0.1,
+    "retained_clip_margin_drop_max": 0.05,
+    "rgb_standard_deviation_min": 0.08,
+    "grayscale_entropy_min": 4.0
+  },
+  "passes_parallelization_gate": false,
+  "decision": "STOP_AND_REVIEW_UCE_V2",
+  "scenario_manifest_sha256": "19bfa00498222211a5ea228d586c44220f716c597eed64aa0138b189ac788c70",
+  "versions": {
+    "torch": "2.13.0+cpu",
+    "transformers": "5.15.1"
+  },
+  "note": "Scenario metric gate only; membership inference, KID/FID, cross-scenario aggregation, and human promotion remain pending."
+}

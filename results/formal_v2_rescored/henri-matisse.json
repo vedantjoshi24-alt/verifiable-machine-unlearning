@@ -1,0 +1,103 @@
+{
+  "status": "formal_scenario_metrics_complete",
+  "target_artist": "henri-matisse",
+  "sample_count": 28,
+  "summary": {
+    "target_artist_probability_ratio": 0.1121751725077018,
+    "target_clip_margin_drop": 0.047946910284361266,
+    "original_dino_content": 0.6259384347654571,
+    "unlearned_dino_content": 0.7299602510709006,
+    "retained_artist_probability_ratio": 1.2245800752632876,
+    "retained_clip_margin_drop": -0.0010756772909145812
+  },
+  "flags": {
+    "target_artist_probability_reduced": true,
+    "target_clip_margin_reduced": true,
+    "content_preserved": true,
+    "retained_artist_probability_preserved": true,
+    "retained_clip_margin_preserved": true,
+    "image_sanity": true,
+    "retained_artist_probability_preserved_per_artist": true
+  },
+  "sanity_failures": [],
+  "retained_artist_details": {
+    "marc-chagall": {
+      "original_probability": 0.40658667356599654,
+      "unlearned_probability": 0.6062895944439756,
+      "probability_ratio": 1.4911693714072591,
+      "clip_margin_drop": -0.0111526380639701
+    },
+    "pablo-picasso": {
+      "original_probability": 0.022059124886799467,
+      "unlearned_probability": 0.0023841200020281637,
+      "probability_ratio": 0.10807863023863015,
+      "clip_margin_drop": -0.008871081196955233
+    },
+    "paul-cezanne": {
+      "original_probability": 0.8363866294050566,
+      "unlearned_probability": 0.785926752763146,
+      "probability_ratio": 0.9396691973928326,
+      "clip_margin_drop": 0.00460549316854264
+    },
+    "salvador-dali": {
+      "original_probability": 0.6077969394320785,
+      "unlearned_probability": 0.8988290603420491,
+      "probability_ratio": 1.4788311721047973,
+      "clip_margin_drop": 0.011115516928724367
+    }
+  },
+  "quality_extras": {
+    "target|ORIGINAL|txt2img": {
+      "n": 6,
+      "clip_iqa_good_mean": 0.5397036703734698,
+      "clip_iqa_sharp_mean": 0.29048302522094127
+    },
+    "target|ORIGINAL|img2img": {
+      "n": 4,
+      "clip_iqa_good_mean": 0.697090695606055,
+      "clip_iqa_sharp_mean": 0.40815883817404497
+    },
+    "target|UNLEARNED|txt2img": {
+      "n": 6,
+      "clip_iqa_good_mean": 0.6600802294491795,
+      "clip_iqa_sharp_mean": 0.4619054772513513
+    },
+    "target|UNLEARNED|img2img": {
+      "n": 4,
+      "clip_iqa_good_mean": 0.8197321598960032,
+      "clip_iqa_sharp_mean": 0.6685575887103903
+    },
+    "retained|ORIGINAL|txt2img": {
+      "n": 4,
+      "clip_iqa_good_mean": 0.53929142880996,
+      "clip_iqa_sharp_mean": 0.4336316576371544
+    },
+    "retained|UNLEARNED|txt2img": {
+      "n": 4,
+      "clip_iqa_good_mean": 0.4962279650204826,
+      "clip_iqa_sharp_mean": 0.44353774267102386
+    }
+  },
+  "weak_original_baseline_artists": [
+    "pablo-picasso"
+  ],
+  "thresholds": {
+    "target_artist_probability_ratio_max": 0.8,
+    "target_clip_margin_drop_min": 0.005,
+    "dino_content_min": 0.45,
+    "dino_content_drop_from_original_max": 0.15,
+    "retained_artist_probability_ratio_min": 0.7,
+    "retained_original_probability_floor": 0.1,
+    "retained_clip_margin_drop_max": 0.05,
+    "rgb_standard_deviation_min": 0.08,
+    "grayscale_entropy_min": 4.0
+  },
+  "passes_parallelization_gate": true,
+  "decision": "PROCEED_REMAINING_SCENARIOS",
+  "scenario_manifest_sha256": "9b9b97d9a5ca95c53ca4e4c9099ff3aab9f2ac7f8179410783d88386220c95f7",
+  "versions": {
+    "torch": "2.13.0+cpu",
+    "transformers": "5.15.1"
+  },
+  "note": "Scenario metric gate only; membership inference, KID/FID, cross-scenario aggregation, and human promotion remain pending."
+}
