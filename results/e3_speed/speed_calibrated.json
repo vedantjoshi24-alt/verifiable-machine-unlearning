@@ -1,0 +1,60 @@
+{
+  "bootstrap_resamples": 10000,
+  "seed": 20261207,
+  "results": {
+    "SPEED VG": {
+      "original_score": 0.654544875,
+      "unlearned_score": 0.14870939166666666,
+      "reference_score": 0.6737289166666667,
+      "reference_ci95": [
+        0.500247,
+        0.976049
+      ],
+      "unlearned_vs_reference_interval": "below (over-forgetting)",
+      "difference_unlearned_minus_reference": -0.525019525,
+      "difference_ci95": [
+        -0.89934556,
+        -0.35697366666666663
+      ],
+      "fixed_gate_ratio": 0.2271951050975178,
+      "clusters": 5,
+      "target_images_per_variant": 10
+    },
+    "SPEED Monet": {
+      "original_score": 0.21839773916666666,
+      "unlearned_score": 0.0074620791666666665,
+      "reference_score": 0.16863577500000002,
+      "reference_ci95": [
+        0.005226875,
+        0.39913955999999995
+      ],
+      "unlearned_vs_reference_interval": "inside",
+      "difference_unlearned_minus_reference": -0.16117369583333335,
+      "difference_ci95": [
+        -0.38638534999999996,
+        -0.0012425437499999992
+      ],
+      "fixed_gate_ratio": 0.034167382845351264,
+      "clusters": 5,
+      "target_images_per_variant": 10
+    },
+    "SPEED Dali": {
+      "original_score": 0.7142491666666667,
+      "unlearned_score": 0.5301474166666666,
+      "reference_score": 0.6753137499999999,
+      "reference_ci95": [
+        0.466322,
+        0.9067733333333332
+      ],
+      "unlearned_vs_reference_interval": "inside",
+      "difference_unlearned_minus_reference": -0.1451663333333333,
+      "difference_ci95": [
+        -0.2248903333333333,
+        -0.06544233333333327
+      ],
+      "fixed_gate_ratio": 0.7422443615031635,
+      "clusters": 5,
+      "target_images_per_variant": 10
+    }
+  }
+}
