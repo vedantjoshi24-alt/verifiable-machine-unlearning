@@ -1,0 +1,60 @@
+{
+  "bootstrap_resamples": 10000,
+  "seed": 20261207,
+  "results": {
+    "vincent-van-gogh (alpha 0.25)": {
+      "original_score": 0.6745044600252645,
+      "unlearned_score": 0.2525962008501477,
+      "reference_score": 0.6709354840387672,
+      "reference_ci95": [
+        0.5082283674313719,
+        0.968516369258924
+      ],
+      "unlearned_vs_reference_interval": "below (over-forgetting)",
+      "difference_unlearned_minus_reference": -0.4183392831886195,
+      "difference_ci95": [
+        -0.8128776924826815,
+        -0.1937337407219667
+      ],
+      "fixed_gate_ratio": 0.3744915205463376,
+      "clusters": 5,
+      "target_images_per_variant": 10
+    },
+    "claude-monet (alpha 0.25)": {
+      "original_score": 0.21839670263342048,
+      "unlearned_score": 0.022619351945818798,
+      "reference_score": 0.16863533227158106,
+      "reference_ci95": [
+        0.005226950081056144,
+        0.39913847166935756
+      ],
+      "unlearned_vs_reference_interval": "inside",
+      "difference_unlearned_minus_reference": -0.14601598032576227,
+      "difference_ci95": [
+        -0.3723084485506159,
+        0.05994292099208718
+      ],
+      "fixed_gate_ratio": 0.10357002497324992,
+      "clusters": 5,
+      "target_images_per_variant": 10
+    },
+    "salvador-dali (alpha 0.25)": {
+      "original_score": 0.714248821125443,
+      "unlearned_score": 0.4910856906717555,
+      "reference_score": 0.6753144754127962,
+      "reference_ci95": [
+        0.46632104599543417,
+        0.9067738722917396
+      ],
+      "unlearned_vs_reference_interval": "inside",
+      "difference_unlearned_minus_reference": -0.1842287847410407,
+      "difference_ci95": [
+        -0.5378816421390638,
+        0.07203476515642815
+      ],
+      "fixed_gate_ratio": 0.6875554794727572,
+      "clusters": 5,
+      "target_images_per_variant": 10
+    }
+  }
+}
