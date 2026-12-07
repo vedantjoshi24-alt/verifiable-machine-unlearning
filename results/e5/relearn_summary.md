@@ -21,3 +21,7 @@ Reading:
   probe score on these prompts does not separate "never learned" from "learned"; relearning is measured against each
   model's own step-0 score.
 - 6 images per point, one attack seed, no confidence intervals: treat as indicative.
+
+Per image (`relearn.json`, order riverside x2, seated-musician x2, still-life x2): ESD-x never suppressed the two
+riverside images (0.98/0.97 at step 0, as in the E3 gate run); its four suppressed images go from 0.001-0.036 to
+0.98-0.99 by step 200. UCE's suppressed images (still-life, one musician seed) stay at 0.002-0.03 through 200 steps.
