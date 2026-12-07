@@ -1,10 +1,14 @@
-"""Build an ESD-x singleton delta from the merged ORIGINAL SD1.5 LoRA (Q2 plan E3). GPU-only.
+"""Build an ESD-x or Concept Ablation singleton delta from the merged ORIGINAL SD1.5 LoRA (Q2 plan E3). GPU-only.
 
 The student and a frozen teacher both start from SD1.5 with the ORIGINAL LoRA merged. Only the
 attn2.to_k / attn2.to_v weights of the student train. The result is saved as a weight delta on
 those projections in the same file layout and report format as build_uce_deltas.py, so
 generate_evaluation_scenario.py and the formal gate run unchanged. The file keeps the
 uce_<set-hash>.safetensors name the generator looks up; the report's "method" says ESD-x.
+
+Concept Ablation (Kumari et al., 2023, model-based variant): x_t is sampled from the frozen model with the
+neutral anchor prompt paired with each edited prompt (for example "a painting by X" -> "a painting"), and the
+student's prediction for the edited prompt is regressed onto the frozen prediction for the anchor.
 
 Untested on GPU at the time of writing: run the Van Gogh pilot first and inspect the loss and images.
 """
@@ -21,7 +25,8 @@ import yaml
 
 from verifiable_unlearning.data.wikiart_subset import sha256_file
 from verifiable_unlearning.domain.versioning import revoked_set_hash
-from verifiable_unlearning.unlearning.esd import esd_prompts, esd_target
+from verifiable_unlearning.unlearning.esd import esd_target
+from verifiable_unlearning.unlearning.uce import edit_prompt_pairs
 
 SUFFIXES = ("attn2.to_k", "attn2.to_v")
 
@@ -33,6 +38,7 @@ def main() -> None:
     p.add_argument("--training-config", type=Path, required=True)
     p.add_argument("--output-dir", type=Path, required=True)
     p.add_argument("--artist", required=True)
+    p.add_argument("--method", choices=["esd-x", "ca"], default="esd-x")
     p.add_argument("--iterations", type=int, default=200)
     p.add_argument("--learning-rate", type=float, default=1e-5)
     p.add_argument("--eta", type=float, default=1.0)
@@ -63,7 +69,7 @@ def main() -> None:
     revision = train_config["model"].get("revision")
     params = {k: getattr(a, k) for k in ("iterations", "learning_rate", "eta", "ddim_steps", "sample_guidance", "resolution", "seed")}
     adapter_hash = sha256_file(a.adapter)
-    configuration_hash = hashlib.sha256(json.dumps({"method": "ESD-x", "parameters": params, "original_training": train_config}, sort_keys=True).encode()).hexdigest()
+    configuration_hash = hashlib.sha256(json.dumps({"method": {"esd-x": "ESD-x", "ca": "CA"}[a.method], "parameters": params, "original_training": train_config}, sort_keys=True).encode()).hexdigest()
     set_hash = revoked_set_hash([a.artist])
     stem = f"uce_{set_hash[:16]}"
     a.output_dir.mkdir(parents=True, exist_ok=True)
@@ -90,13 +96,14 @@ def main() -> None:
 
     tokenizer = CLIPTokenizer.from_pretrained(model_id, subfolder="tokenizer", revision=revision)
     encoder = CLIPTextModel.from_pretrained(model_id, subfolder="text_encoder", revision=revision, torch_dtype=torch.float16).to(device).eval()
-    prompts = esd_prompts([artists[a.artist]])
+    pairs = dict(edit_prompt_pairs([artists[a.artist]]))  # edited prompt -> neutral anchor
+    prompts = tuple(pairs)
 
     @torch.no_grad()
     def embed(text: str):
         ids = tokenizer(text, padding="max_length", max_length=tokenizer.model_max_length, truncation=True, return_tensors="pt").input_ids.to(device)
         return encoder(ids)[0]
-    cond = {q: embed(q) for q in prompts}
+    cond = {q: embed(q) for q in set(prompts) | set(pairs.values())}
     uncond = embed("")
     del encoder; torch.cuda.empty_cache()
 
@@ -127,10 +134,10 @@ def main() -> None:
         deltas = {k: (w.detach().float().cpu() - originals[k]).to(torch.float16).contiguous() for k, w in projections.items()}
         if final:
             tmp = delta_path.with_suffix(".tmp.safetensors"); save_file(deltas, tmp); tmp.replace(delta_path)
-            report = {"method": "ESD-x", "revoked_artists": [a.artist], "revoked_set_hash": set_hash, "parent": "ORIGINAL",
+            report = {"method": {"esd-x": "ESD-x", "ca": "Concept Ablation"}[a.method], "revoked_artists": [a.artist], "revoked_set_hash": set_hash, "parent": "ORIGINAL",
                       "adapter_sha256": adapter_hash, "configuration_sha256": configuration_hash, "delta_sha256": sha256_file(delta_path),
                       "projection_count": len(deltas), "parameters": params, "trained_parameters": "attn2.to_k, attn2.to_v (same as UCE)",
-                      "training_prompts": list(prompts), "loss_history": history, "train_seconds": time.monotonic() - started,
+                      "training_prompts": {q: pairs[q] for q in prompts}, "loss_history": history, "train_seconds": time.monotonic() - started,
                       "peak_vram_gib": torch.cuda.max_memory_allocated() / 1024**3,
                       "note": "Artifact construction only; forgetting and quality are not verified by this report."}
             report_path.write_text(json.dumps(report, indent=2)); ckpt_path.unlink(missing_ok=True)
@@ -141,16 +148,20 @@ def main() -> None:
 
     for step in range(start, a.iterations):
         prompt = random.choice(prompts); c = cond[prompt]
+        sample_c = cond[pairs[prompt]] if a.method == "ca" else c
         stop = random.randrange(a.ddim_steps)
         with torch.no_grad(), torch.autocast("cuda", dtype=torch.float16):
             latents = torch.randn(shape, device=device, dtype=torch.float16) * scheduler.init_noise_sigma
             for t in scheduler.timesteps[:stop]:  # sample x_t from the frozen model, as in ESD
-                both = teacher(torch.cat([latents] * 2), t, torch.cat([uncond, c])).sample
+                both = teacher(torch.cat([latents] * 2), t, torch.cat([uncond, sample_c])).sample
                 eu, ec = both.chunk(2)
                 latents = scheduler.step(eu + a.sample_guidance * (ec - eu), t, latents).prev_sample.to(torch.float16)
             t = scheduler.timesteps[stop]
-            both = teacher(torch.cat([latents] * 2), t, torch.cat([uncond, c])).sample.float()
-            target = esd_target(*both.chunk(2), a.eta)
+            if a.method == "ca":
+                target = teacher(latents, t, sample_c).sample.float()
+            else:
+                both = teacher(torch.cat([latents] * 2), t, torch.cat([uncond, c])).sample.float()
+                target = esd_target(*both.chunk(2), a.eta)
         with torch.autocast("cuda", dtype=torch.float16):
             pred = student(latents, t, c).sample.float()
         loss = torch.nn.functional.mse_loss(pred, target)
