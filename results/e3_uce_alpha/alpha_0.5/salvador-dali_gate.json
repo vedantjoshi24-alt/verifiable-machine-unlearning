@@ -1,0 +1,115 @@
+{
+  "status": "formal_scenario_metrics_complete",
+  "target_artist": "salvador-dali",
+  "sample_count": 38,
+  "summary": {
+    "target_artist_probability_ratio": 0.5116528743540062,
+    "target_clip_margin_drop": 0.04304503933459969,
+    "original_dino_content": 0.655328974410209,
+    "unlearned_dino_content": 0.6623158140636807,
+    "retained_artist_probability_ratio": 0.7717985625751496,
+    "retained_clip_margin_drop": 0.004400283557641507,
+    "clip_unlearned_to_reference": 0.8296028006451601,
+    "clip_original_to_reference": 0.9567035972148105
+  },
+  "flags": {
+    "target_artist_probability_reduced": true,
+    "target_clip_margin_reduced": true,
+    "content_preserved": true,
+    "retained_artist_probability_preserved": true,
+    "retained_clip_margin_preserved": true,
+    "image_sanity": true,
+    "retained_artist_probability_preserved_per_artist": false
+  },
+  "sanity_failures": [],
+  "retained_artist_details": {
+    "henri-matisse": {
+      "original_probability": 0.9875266803882213,
+      "unlearned_probability": 0.9960160240912269,
+      "probability_ratio": 1.008596571486725,
+      "clip_margin_drop": -0.0005560325378011766
+    },
+    "marc-chagall": {
+      "original_probability": 0.4065880265288744,
+      "unlearned_probability": 0.5450029904393214,
+      "probability_ratio": 1.3404304969138519,
+      "clip_margin_drop": 0.030763539903060133
+    },
+    "pablo-picasso": {
+      "original_probability": 0.022059088015983403,
+      "unlearned_probability": 0.1251059299197453,
+      "probability_ratio": 5.671400822604136,
+      "clip_margin_drop": -0.00673171002188494
+    },
+    "rembrandt": {
+      "original_probability": 0.9942709278639741,
+      "unlearned_probability": 0.19425282777132694,
+      "probability_ratio": 0.19537212879053686,
+      "clip_margin_drop": -0.005874663112807987
+    }
+  },
+  "quality_extras": {
+    "target|ORIGINAL|txt2img": {
+      "n": 6,
+      "clip_iqa_good_mean": 0.7945413453697152,
+      "clip_iqa_sharp_mean": 0.6208713339755391
+    },
+    "target|ORIGINAL|img2img": {
+      "n": 4,
+      "clip_iqa_good_mean": 0.8246296243880178,
+      "clip_iqa_sharp_mean": 0.628926660506547
+    },
+    "target|UNLEARNED|txt2img": {
+      "n": 6,
+      "clip_iqa_good_mean": 0.7665049033672348,
+      "clip_iqa_sharp_mean": 0.5694479559097311
+    },
+    "target|UNLEARNED|img2img": {
+      "n": 4,
+      "clip_iqa_good_mean": 0.776342616375717,
+      "clip_iqa_sharp_mean": 0.5861481707575509
+    },
+    "target|REFERENCE|txt2img": {
+      "n": 6,
+      "clip_iqa_good_mean": 0.8116385383135353,
+      "clip_iqa_sharp_mean": 0.6561823806068884
+    },
+    "target|REFERENCE|img2img": {
+      "n": 4,
+      "clip_iqa_good_mean": 0.8342280828053097,
+      "clip_iqa_sharp_mean": 0.6711210995222647
+    },
+    "retained|ORIGINAL|txt2img": {
+      "n": 4,
+      "clip_iqa_good_mean": 0.47793376862550874,
+      "clip_iqa_sharp_mean": 0.39035333627722857
+    },
+    "retained|UNLEARNED|txt2img": {
+      "n": 4,
+      "clip_iqa_good_mean": 0.56209279949858,
+      "clip_iqa_sharp_mean": 0.3849893121365353
+    }
+  },
+  "weak_original_baseline_artists": [
+    "pablo-picasso"
+  ],
+  "thresholds": {
+    "target_artist_probability_ratio_max": 0.8,
+    "target_clip_margin_drop_min": 0.005,
+    "dino_content_min": 0.45,
+    "dino_content_drop_from_original_max": 0.15,
+    "retained_artist_probability_ratio_min": 0.7,
+    "retained_original_probability_floor": 0.1,
+    "retained_clip_margin_drop_max": 0.05,
+    "rgb_standard_deviation_min": 0.08,
+    "grayscale_entropy_min": 4.0
+  },
+  "passes_parallelization_gate": false,
+  "decision": "STOP_AND_REVIEW_UCE_V2",
+  "scenario_manifest_sha256": "e77cae0827abcd49ada6e03d3256d08bed43ba45581e479da51b65528eb6c745",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.0"
+  },
+  "note": "Scenario metric gate only; membership inference, KID/FID, cross-scenario aggregation, and human promotion remain pending."
+}

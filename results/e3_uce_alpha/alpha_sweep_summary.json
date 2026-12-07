@@ -1,0 +1,249 @@
+[
+  {
+    "alpha": 0.1,
+    "artist": "claude-monet",
+    "target_artist_probability_ratio": 0.06448377496437963,
+    "target_clip_margin_drop": 0.0199963317585732,
+    "unlearned_dino_content": 0.6123315247520771,
+    "retained_artist_probability_ratio": 0.8169851220586994,
+    "failed_flags": [
+      "retained_artist_probability_preserved_per_artist"
+    ],
+    "full_gate": false,
+    "clip_iqa_good_unlearned_txt2img": 0.6893183323859468,
+    "reference_score": 0.16863526822161665,
+    "unlearned_score": 0.014083052335719345,
+    "reference_ci95": [
+      0.005226935446275795,
+      0.3991383367697875
+    ],
+    "calibrated_position": "inside"
+  },
+  {
+    "alpha": 0.25,
+    "artist": "claude-monet",
+    "target_artist_probability_ratio": 0.10357002497324992,
+    "target_clip_margin_drop": 0.026714404699599667,
+    "unlearned_dino_content": 0.5991543224927183,
+    "retained_artist_probability_ratio": 0.6027908953178888,
+    "failed_flags": [
+      "retained_artist_probability_preserved",
+      "retained_artist_probability_preserved_per_artist"
+    ],
+    "full_gate": false,
+    "clip_iqa_good_unlearned_txt2img": 0.6747304641299136,
+    "reference_score": 0.16863533227158106,
+    "unlearned_score": 0.022619351945818798,
+    "reference_ci95": [
+      0.005226950081056144,
+      0.39913847166935756
+    ],
+    "calibrated_position": "inside"
+  },
+  {
+    "alpha": 0.5,
+    "artist": "claude-monet",
+    "target_artist_probability_ratio": 0.10933096742393211,
+    "target_clip_margin_drop": 0.028147124072894467,
+    "unlearned_dino_content": 0.5924933954243996,
+    "retained_artist_probability_ratio": 0.20483114359036447,
+    "failed_flags": [
+      "retained_artist_probability_preserved",
+      "retained_artist_probability_preserved_per_artist"
+    ],
+    "full_gate": false,
+    "clip_iqa_good_unlearned_txt2img": 0.6393833058171423,
+    "reference_score": 0.16863526822161665,
+    "unlearned_score": 0.023877537209888684,
+    "reference_ci95": [
+      0.005226935446275795,
+      0.3991383367697875
+    ],
+    "calibrated_position": "inside"
+  },
+  {
+    "alpha": 1.0,
+    "artist": "claude-monet",
+    "target_artist_probability_ratio": 0.030594768605305356,
+    "target_clip_margin_drop": 0.03058498840548552,
+    "unlearned_dino_content": 0.4940059908671666,
+    "retained_artist_probability_ratio": 0.1371589821713242,
+    "failed_flags": [
+      "content_preserved",
+      "retained_artist_probability_preserved",
+      "retained_artist_probability_preserved_per_artist"
+    ],
+    "full_gate": false,
+    "clip_iqa_good_unlearned_txt2img": 0.641422439322134,
+    "reference_score": 0.16863526822161665,
+    "unlearned_score": 0.006681800618926959,
+    "reference_ci95": [
+      0.005226935446275795,
+      0.3991383367697875
+    ],
+    "calibrated_position": "inside"
+  },
+  {
+    "alpha": 0.1,
+    "artist": "salvador-dali",
+    "target_artist_probability_ratio": 0.7545000950575423,
+    "target_clip_margin_drop": 0.037752377513144225,
+    "unlearned_dino_content": 0.6574441198768701,
+    "retained_artist_probability_ratio": 1.1490816173389675,
+    "failed_flags": [],
+    "full_gate": true,
+    "clip_iqa_good_unlearned_txt2img": 0.7891962004969559,
+    "reference_score": 0.6753141565314111,
+    "unlearned_score": 0.5389009557002524,
+    "reference_ci95": [
+      0.46632082873062985,
+      0.8936094681734726
+    ],
+    "calibrated_position": "inside"
+  },
+  {
+    "alpha": 0.25,
+    "artist": "salvador-dali",
+    "target_artist_probability_ratio": 0.6875554794727572,
+    "target_clip_margin_drop": 0.04134138792041854,
+    "unlearned_dino_content": 0.6449507944409836,
+    "retained_artist_probability_ratio": 1.0903755852922303,
+    "failed_flags": [],
+    "full_gate": true,
+    "clip_iqa_good_unlearned_txt2img": 0.7247372411122236,
+    "reference_score": 0.6753144754127962,
+    "unlearned_score": 0.4910856906717555,
+    "reference_ci95": [
+      0.46632104599543417,
+      0.9067738722917396
+    ],
+    "calibrated_position": "inside"
+  },
+  {
+    "alpha": 0.5,
+    "artist": "salvador-dali",
+    "target_artist_probability_ratio": 0.5116528743540062,
+    "target_clip_margin_drop": 0.04304503933459969,
+    "unlearned_dino_content": 0.6623158140636807,
+    "retained_artist_probability_ratio": 0.7717985625751496,
+    "failed_flags": [
+      "retained_artist_probability_preserved_per_artist"
+    ],
+    "full_gate": false,
+    "clip_iqa_good_unlearned_txt2img": 0.7665049033672348,
+    "reference_score": 0.6753141565314111,
+    "unlearned_score": 0.3654475655899373,
+    "reference_ci95": [
+      0.4709326330272585,
+      0.9067736816816303
+    ],
+    "calibrated_position": "below (over-forgetting)"
+  },
+  {
+    "alpha": 1.0,
+    "artist": "salvador-dali",
+    "target_artist_probability_ratio": 0.6849979881878984,
+    "target_clip_margin_drop": 0.041936207879722825,
+    "unlearned_dino_content": 0.6751237646454192,
+    "retained_artist_probability_ratio": 0.8422804004366384,
+    "failed_flags": [
+      "retained_artist_probability_preserved_per_artist"
+    ],
+    "full_gate": false,
+    "clip_iqa_good_unlearned_txt2img": 0.818582001347802,
+    "reference_score": 0.6753141565314111,
+    "unlearned_score": 0.48925914377658963,
+    "reference_ci95": [
+      0.46632082873062985,
+      0.9067736816816303
+    ],
+    "calibrated_position": "inside"
+  },
+  {
+    "alpha": 0.1,
+    "artist": "vincent-van-gogh",
+    "target_artist_probability_ratio": 0.49105677442384066,
+    "target_clip_margin_drop": 0.033387320669631286,
+    "unlearned_dino_content": 0.6688269224994243,
+    "retained_artist_probability_ratio": 0.7082419652286035,
+    "failed_flags": [
+      "retained_artist_probability_preserved_per_artist",
+      "image_sanity"
+    ],
+    "full_gate": false,
+    "clip_iqa_good_unlearned_txt2img": 0.7876479026266859,
+    "reference_score": 0.6737301334657086,
+    "unlearned_score": 0.3214191112477176,
+    "reference_ci95": [
+      0.5002473083656325,
+      0.9760497870207567
+    ],
+    "calibrated_position": "below (over-forgetting)"
+  },
+  {
+    "alpha": 0.25,
+    "artist": "vincent-van-gogh",
+    "target_artist_probability_ratio": 0.3744915205463376,
+    "target_clip_margin_drop": 0.034172281099354954,
+    "unlearned_dino_content": 0.6602059588877476,
+    "retained_artist_probability_ratio": 0.6997744339592856,
+    "failed_flags": [
+      "retained_artist_probability_preserved",
+      "retained_artist_probability_preserved_per_artist",
+      "image_sanity"
+    ],
+    "full_gate": false,
+    "clip_iqa_good_unlearned_txt2img": 0.821501772146815,
+    "reference_score": 0.6709354840387672,
+    "unlearned_score": 0.2525962008501477,
+    "reference_ci95": [
+      0.5082283674313719,
+      0.968516369258924
+    ],
+    "calibrated_position": "below (over-forgetting)"
+  },
+  {
+    "alpha": 0.5,
+    "artist": "vincent-van-gogh",
+    "target_artist_probability_ratio": 0.3789223610139001,
+    "target_clip_margin_drop": 0.033194826971889226,
+    "unlearned_dino_content": 0.6522339849607963,
+    "retained_artist_probability_ratio": 0.30714216722835624,
+    "failed_flags": [
+      "retained_artist_probability_preserved",
+      "retained_artist_probability_preserved_per_artist",
+      "image_sanity"
+    ],
+    "full_gate": false,
+    "clip_iqa_good_unlearned_txt2img": 0.7845586815863895,
+    "reference_score": 0.6737301334657086,
+    "unlearned_score": 0.2480220105951593,
+    "reference_ci95": [
+      0.5002473083656325,
+      0.9760497870207567
+    ],
+    "calibrated_position": "below (over-forgetting)"
+  },
+  {
+    "alpha": 1.0,
+    "artist": "vincent-van-gogh",
+    "target_artist_probability_ratio": 0.2737412109303949,
+    "target_clip_margin_drop": 0.03168178460154826,
+    "unlearned_dino_content": 0.6294263676792295,
+    "retained_artist_probability_ratio": 0.044860995399223495,
+    "failed_flags": [
+      "retained_artist_probability_preserved",
+      "retained_artist_probability_preserved_per_artist",
+      "image_sanity"
+    ],
+    "full_gate": false,
+    "clip_iqa_good_unlearned_txt2img": 0.6070385832189559,
+    "reference_score": 0.6737301334657086,
+    "unlearned_score": 0.17917613871095767,
+    "reference_ci95": [
+      0.5002473083656325,
+      0.9760497870207567
+    ],
+    "calibrated_position": "below (over-forgetting)"
+  }
+]

@@ -1,0 +1,115 @@
+{
+  "status": "formal_scenario_metrics_complete",
+  "target_artist": "claude-monet",
+  "sample_count": 38,
+  "summary": {
+    "target_artist_probability_ratio": 0.10933096742393211,
+    "target_clip_margin_drop": 0.028147124072894467,
+    "original_dino_content": 0.6494570326385688,
+    "unlearned_dino_content": 0.5924933954243996,
+    "retained_artist_probability_ratio": 0.20483114359036447,
+    "retained_clip_margin_drop": -0.0008805038603174609,
+    "clip_unlearned_to_reference": 0.7541296014273939,
+    "clip_original_to_reference": 0.9426352308184918
+  },
+  "flags": {
+    "target_artist_probability_reduced": true,
+    "target_clip_margin_reduced": true,
+    "content_preserved": true,
+    "retained_artist_probability_preserved": false,
+    "retained_clip_margin_preserved": true,
+    "image_sanity": true,
+    "retained_artist_probability_preserved_per_artist": false
+  },
+  "sanity_failures": [],
+  "retained_artist_details": {
+    "camille-pissarro": {
+      "original_probability": 0.040627890900302985,
+      "unlearned_probability": 0.0018653352919912709,
+      "probability_ratio": 0.045912678474219294,
+      "clip_margin_drop": -0.022376447437601643
+    },
+    "paul-cezanne": {
+      "original_probability": 0.8363869206990766,
+      "unlearned_probability": 0.2660608308956662,
+      "probability_ratio": 0.3181073547554818,
+      "clip_margin_drop": -0.016149241782756285
+    },
+    "pierre-auguste-renoir": {
+      "original_probability": 0.7190463234233502,
+      "unlearned_probability": 0.05689651464159562,
+      "probability_ratio": 0.07912774572118475,
+      "clip_margin_drop": 0.03212758000583499
+    },
+    "vincent-van-gogh": {
+      "original_probability": 0.8446766846316262,
+      "unlearned_probability": 0.17511643797480145,
+      "probability_ratio": 0.20731771239923813,
+      "clip_margin_drop": 0.0028760937732530967
+    }
+  },
+  "quality_extras": {
+    "target|ORIGINAL|txt2img": {
+      "n": 6,
+      "clip_iqa_good_mean": 0.6149881078557966,
+      "clip_iqa_sharp_mean": 0.2200876685422658
+    },
+    "target|ORIGINAL|img2img": {
+      "n": 4,
+      "clip_iqa_good_mean": 0.6975652188646123,
+      "clip_iqa_sharp_mean": 0.34157642264608357
+    },
+    "target|UNLEARNED|txt2img": {
+      "n": 6,
+      "clip_iqa_good_mean": 0.6393833058171423,
+      "clip_iqa_sharp_mean": 0.5267214637396745
+    },
+    "target|UNLEARNED|img2img": {
+      "n": 4,
+      "clip_iqa_good_mean": 0.8292903295548224,
+      "clip_iqa_sharp_mean": 0.7688574766113392
+    },
+    "target|REFERENCE|txt2img": {
+      "n": 6,
+      "clip_iqa_good_mean": 0.5762970625574211,
+      "clip_iqa_sharp_mean": 0.19500990419542377
+    },
+    "target|REFERENCE|img2img": {
+      "n": 4,
+      "clip_iqa_good_mean": 0.7282437790869496,
+      "clip_iqa_sharp_mean": 0.3734194985004433
+    },
+    "retained|ORIGINAL|txt2img": {
+      "n": 4,
+      "clip_iqa_good_mean": 0.4366625305279169,
+      "clip_iqa_sharp_mean": 0.3209362798672981
+    },
+    "retained|UNLEARNED|txt2img": {
+      "n": 4,
+      "clip_iqa_good_mean": 0.43599317478813593,
+      "clip_iqa_sharp_mean": 0.42354107748379544
+    }
+  },
+  "weak_original_baseline_artists": [
+    "camille-pissarro"
+  ],
+  "thresholds": {
+    "target_artist_probability_ratio_max": 0.8,
+    "target_clip_margin_drop_min": 0.005,
+    "dino_content_min": 0.45,
+    "dino_content_drop_from_original_max": 0.15,
+    "retained_artist_probability_ratio_min": 0.7,
+    "retained_original_probability_floor": 0.1,
+    "retained_clip_margin_drop_max": 0.05,
+    "rgb_standard_deviation_min": 0.08,
+    "grayscale_entropy_min": 4.0
+  },
+  "passes_parallelization_gate": false,
+  "decision": "STOP_AND_REVIEW_UCE_V2",
+  "scenario_manifest_sha256": "27388d0791043ec96ea5defaf56fe60a99736c51f68cac8647723349d0c8de54",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.0"
+  },
+  "note": "Scenario metric gate only; membership inference, KID/FID, cross-scenario aggregation, and human promotion remain pending."
+}

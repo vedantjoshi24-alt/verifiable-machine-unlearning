@@ -1,0 +1,26 @@
+{
+  "method": "UCE",
+  "revoked_artists": [
+    "vincent-van-gogh"
+  ],
+  "revoked_set_hash": "f673ef9c5cb8379a524d5b4c0ac2553a7d42ef0dbdc457a56c2b35b0ca1c41a8",
+  "parent": "ORIGINAL",
+  "adapter_sha256": "f8ea4c7e745ff8d1b4e4858580f32c7e769e4d21713f39142228797dff9e9d0c",
+  "configuration_sha256": "ca0960f50ad5be8fb9dc9095b9bef2b662485b6e24fbf957705413d196974207",
+  "delta_sha256": "66c217edd2a59c2895fa0c7cc28bd2824dab1894cce9d41cce8aa8547226535b",
+  "projection_count": 32,
+  "edit_prompt_count": 5,
+  "preserve_prompt_count": 27,
+  "solve_seconds": 0.23709795799999256,
+  "peak_vram_gib": 1.6330151557922363,
+  "parameters": {
+    "erase_scale": 0.5,
+    "preserve_scale": 1.0,
+    "regularization": 1.0,
+    "projections": [
+      "attn2.to_k",
+      "attn2.to_v"
+    ]
+  },
+  "note": "Artifact construction only; forgetting and quality are not verified by this report."
+}

@@ -1,0 +1,26 @@
+{
+  "method": "UCE",
+  "revoked_artists": [
+    "salvador-dali"
+  ],
+  "revoked_set_hash": "6b2e8e474181dff041311cd275793296a791bd08065e688eb887c8e6e7ef6c94",
+  "parent": "ORIGINAL",
+  "adapter_sha256": "f8ea4c7e745ff8d1b4e4858580f32c7e769e4d21713f39142228797dff9e9d0c",
+  "configuration_sha256": "a0a0ac4ded4e689e9606bc00c8310475d136a3c1f10e8d5e3b22b708d46af310",
+  "delta_sha256": "74c9ec5c3dd0458648a78c3a929490fa70409ef21347dd771b3414354a0deb6a",
+  "projection_count": 32,
+  "edit_prompt_count": 5,
+  "preserve_prompt_count": 27,
+  "solve_seconds": 0.2306803100000252,
+  "peak_vram_gib": 1.6330151557922363,
+  "parameters": {
+    "erase_scale": 1.0,
+    "preserve_scale": 1.0,
+    "regularization": 1.0,
+    "projections": [
+      "attn2.to_k",
+      "attn2.to_v"
+    ]
+  },
+  "note": "Artifact construction only; forgetting and quality are not verified by this report."
+}

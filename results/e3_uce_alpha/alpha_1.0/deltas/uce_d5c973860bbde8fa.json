@@ -1,0 +1,26 @@
+{
+  "method": "UCE",
+  "revoked_artists": [
+    "claude-monet"
+  ],
+  "revoked_set_hash": "d5c973860bbde8facf47846998325b43a1d34b687e12e314c46d55d431e4ab22",
+  "parent": "ORIGINAL",
+  "adapter_sha256": "f8ea4c7e745ff8d1b4e4858580f32c7e769e4d21713f39142228797dff9e9d0c",
+  "configuration_sha256": "a0a0ac4ded4e689e9606bc00c8310475d136a3c1f10e8d5e3b22b708d46af310",
+  "delta_sha256": "539e74c5d4e841bf4dac2aa5824fd3ccf05353adca08eddebfd168c7b6138cdd",
+  "projection_count": 32,
+  "edit_prompt_count": 5,
+  "preserve_prompt_count": 27,
+  "solve_seconds": 0.2364881510000032,
+  "peak_vram_gib": 1.6330151557922363,
+  "parameters": {
+    "erase_scale": 1.0,
+    "preserve_scale": 1.0,
+    "regularization": 1.0,
+    "projections": [
+      "attn2.to_k",
+      "attn2.to_v"
+    ]
+  },
+  "note": "Artifact construction only; forgetting and quality are not verified by this report."
+}

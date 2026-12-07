@@ -1,0 +1,115 @@
+{
+  "status": "formal_scenario_metrics_complete",
+  "target_artist": "claude-monet",
+  "sample_count": 38,
+  "summary": {
+    "target_artist_probability_ratio": 0.030594768605305356,
+    "target_clip_margin_drop": 0.03058498840548552,
+    "original_dino_content": 0.6494570326385688,
+    "unlearned_dino_content": 0.4940059908671666,
+    "retained_artist_probability_ratio": 0.1371589821713242,
+    "retained_clip_margin_drop": 0.006094318931853554,
+    "clip_unlearned_to_reference": 0.7217467169437347,
+    "clip_original_to_reference": 0.9426352308184918
+  },
+  "flags": {
+    "target_artist_probability_reduced": true,
+    "target_clip_margin_reduced": true,
+    "content_preserved": false,
+    "retained_artist_probability_preserved": false,
+    "retained_clip_margin_preserved": true,
+    "image_sanity": true,
+    "retained_artist_probability_preserved_per_artist": false
+  },
+  "sanity_failures": [],
+  "retained_artist_details": {
+    "camille-pissarro": {
+      "original_probability": 0.040627890900302985,
+      "unlearned_probability": 0.001122446743472054,
+      "probability_ratio": 0.027627492311290105,
+      "clip_margin_drop": -0.018556359811572554
+    },
+    "paul-cezanne": {
+      "original_probability": 0.8363869206990766,
+      "unlearned_probability": 0.07103223841010038,
+      "probability_ratio": 0.08492748589460195,
+      "clip_margin_drop": -0.018986004672415513
+    },
+    "pierre-auguste-renoir": {
+      "original_probability": 0.7190463234233502,
+      "unlearned_probability": 0.011197730861924356,
+      "probability_ratio": 0.015573031245904182,
+      "clip_margin_drop": 0.040797580017659985
+    },
+    "vincent-van-gogh": {
+      "original_probability": 0.8446766846316262,
+      "unlearned_probability": 0.25141669907535164,
+      "probability_ratio": 0.29764844188282236,
+      "clip_margin_drop": 0.021122060193742298
+    }
+  },
+  "quality_extras": {
+    "target|ORIGINAL|txt2img": {
+      "n": 6,
+      "clip_iqa_good_mean": 0.6149881078557966,
+      "clip_iqa_sharp_mean": 0.2200876685422658
+    },
+    "target|ORIGINAL|img2img": {
+      "n": 4,
+      "clip_iqa_good_mean": 0.6975652188646123,
+      "clip_iqa_sharp_mean": 0.34157642264608357
+    },
+    "target|UNLEARNED|txt2img": {
+      "n": 6,
+      "clip_iqa_good_mean": 0.641422439322134,
+      "clip_iqa_sharp_mean": 0.4392728162175301
+    },
+    "target|UNLEARNED|img2img": {
+      "n": 4,
+      "clip_iqa_good_mean": 0.719346297954353,
+      "clip_iqa_sharp_mean": 0.5392969743555887
+    },
+    "target|REFERENCE|txt2img": {
+      "n": 6,
+      "clip_iqa_good_mean": 0.5762970625574211,
+      "clip_iqa_sharp_mean": 0.19500990419542377
+    },
+    "target|REFERENCE|img2img": {
+      "n": 4,
+      "clip_iqa_good_mean": 0.7282437790869496,
+      "clip_iqa_sharp_mean": 0.3734194985004433
+    },
+    "retained|ORIGINAL|txt2img": {
+      "n": 4,
+      "clip_iqa_good_mean": 0.4366625305279169,
+      "clip_iqa_sharp_mean": 0.3209362798672981
+    },
+    "retained|UNLEARNED|txt2img": {
+      "n": 4,
+      "clip_iqa_good_mean": 0.4773367268337696,
+      "clip_iqa_sharp_mean": 0.44462626698852364
+    }
+  },
+  "weak_original_baseline_artists": [
+    "camille-pissarro"
+  ],
+  "thresholds": {
+    "target_artist_probability_ratio_max": 0.8,
+    "target_clip_margin_drop_min": 0.005,
+    "dino_content_min": 0.45,
+    "dino_content_drop_from_original_max": 0.15,
+    "retained_artist_probability_ratio_min": 0.7,
+    "retained_original_probability_floor": 0.1,
+    "retained_clip_margin_drop_max": 0.05,
+    "rgb_standard_deviation_min": 0.08,
+    "grayscale_entropy_min": 4.0
+  },
+  "passes_parallelization_gate": false,
+  "decision": "STOP_AND_REVIEW_UCE_V2",
+  "scenario_manifest_sha256": "7b1e344e6dcd465b178585bda698158c91225489e1f5f0bb7248e759a4481bd2",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.0"
+  },
+  "note": "Scenario metric gate only; membership inference, KID/FID, cross-scenario aggregation, and human promotion remain pending."
+}
