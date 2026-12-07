@@ -5,6 +5,7 @@ run:
   benchmark_steps: 4
 model:
   base_model: stable-diffusion-v1-5/stable-diffusion-v1-5
+  revision: 451f4fe16113bff5a5d2269ed5ad43b0592e9a14
   resolution: 384
   safety_checker: disabled_for_research_dataset
 data:

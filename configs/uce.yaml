@@ -3,6 +3,7 @@ run:
   seed: 20261005
 model:
   base_model: stable-diffusion-v1-5/stable-diffusion-v1-5
+  revision: 451f4fe16113bff5a5d2269ed5ad43b0592e9a14
 uce:
   erase_scale: 1.0
   preserve_scale: 1.0

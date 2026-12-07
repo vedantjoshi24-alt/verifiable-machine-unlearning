@@ -5,6 +5,7 @@ run:
   max_minutes: 50
 model:
   base_model: stable-diffusion-v1-5/stable-diffusion-v1-5
+  revision: 451f4fe16113bff5a5d2269ed5ad43b0592e9a14
   resolution: 512
   guidance_scale: 7.5
   img2img_strength: 0.55
