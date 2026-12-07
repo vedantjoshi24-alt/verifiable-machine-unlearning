@@ -1,0 +1,24 @@
+{
+  "bootstrap_resamples": 10000,
+  "seed": 20261207,
+  "results": {
+    "ESD-x Monet": {
+      "original_score": 0.20160977884795847,
+      "unlearned_score": 0.08978905317175356,
+      "reference_score": 0.14576764925317612,
+      "reference_ci95": [
+        0.004441235578932734,
+        0.3447183797093775
+      ],
+      "unlearned_vs_reference_interval": "inside",
+      "difference_unlearned_minus_reference": -0.055978596081422555,
+      "difference_ci95": [
+        -0.14502899390776158,
+        0.025638868346039678
+      ],
+      "fixed_gate_ratio": 0.4453606054469554,
+      "clusters": 5,
+      "target_images_per_variant": 10
+    }
+  }
+}
