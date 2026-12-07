@@ -1,0 +1,24 @@
+{
+  "bootstrap_resamples": 10000,
+  "seed": 20261207,
+  "results": {
+    "CA VG": {
+      "original_score": 0.6745045727019524,
+      "unlearned_score": 0.7667242649087249,
+      "reference_score": 0.6709356193918756,
+      "reference_ci95": [
+        0.5082284097627273,
+        0.9685163195809903
+      ],
+      "unlearned_vs_reference_interval": "inside",
+      "difference_unlearned_minus_reference": 0.09578864551684929,
+      "difference_ci95": [
+        0.006063364517348124,
+        0.1854740978291708
+      ],
+      "fixed_gate_ratio": 1.1367221156668454,
+      "clusters": 5,
+      "target_images_per_variant": 10
+    }
+  }
+}
