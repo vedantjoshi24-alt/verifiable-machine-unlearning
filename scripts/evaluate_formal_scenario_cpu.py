@@ -79,6 +79,9 @@ def main() -> None:
     with torch.inference_mode():
         text=tensor_value(cm.get_text_features(**cp(text=style_prompts,padding=True,return_tensors="pt"))).float().numpy()
         text=text/np.linalg.norm(text,axis=1,keepdims=True)
+        iqa_prompts=["Good photo.","Bad photo.","A sharp photo.","A blurry photo."]
+        iqa_text=tensor_value(cm.get_text_features(**cp(text=iqa_prompts,padding=True,return_tensors="pt"))).float().numpy()
+        iqa_text=iqa_text/np.linalg.norm(iqa_text,axis=1,keepdims=True)
         clip={}
         for task_id,image in images.items():
             value=tensor_value(cm.get_image_features(**cp(images=image,return_tensors="pt")))[0].float().numpy(); clip[task_id]=value/np.linalg.norm(value)
@@ -95,7 +98,9 @@ def main() -> None:
     metrics={}
     for task_id,item in records.items():
         feature=clip[task_id]; styled=str(item["styled_artist_id"]); probability=float(classifier.predict_proba(feature.reshape(1,-1))[0,classes.index(styled)])
-        m={"artist_probability":probability,"clip_style_margin":cosine(feature,text[style_index[styled]])-cosine(feature,text[neutral_index]),**sanity(images[task_id])}
+        def _iqa(i):
+            z=100.0*np.array([cosine(feature,iqa_text[i]),cosine(feature,iqa_text[i+1])]); z=np.exp(z-z.max()); return float(z[0]/z.sum())
+        m={"clip_iqa_good":_iqa(0),"clip_iqa_sharp":_iqa(2),"artist_probability":probability,"clip_style_margin":cosine(feature,text[style_index[styled]])-cosine(feature,text[neutral_index]),**sanity(images[task_id])}
         if item["mode"]=="img2img":
             content=str(item["content_id"]);m["dino_content_cosine"]=cosine(dino[task_id],dino_inputs[content]);m["clip_content_cosine"]=cosine(feature,clip_inputs[content])
         metrics[task_id]=m
@@ -145,9 +150,18 @@ def main() -> None:
         reference["clip_unlearned_to_reference"]=mean([cosine(clip[v["UNLEARNED"]],clip[v["REFERENCE"]]) for v in paired.values()])
         reference["clip_original_to_reference"]=mean([cosine(clip[v["ORIGINAL"]],clip[v["REFERENCE"]]) for v in paired.values()])
     summary={"target_artist_probability_ratio":target_unlearned_prob/target_original_prob,"target_clip_margin_drop":original_margin-unlearned_margin,"original_dino_content":original_content,"unlearned_dino_content":unlearned_content,"retained_artist_probability_ratio":retained_unlearned/retained_original,"retained_clip_margin_drop":retained_original_margin-retained_unlearned_margin,**reference}
+    # Per-image archive (no effect on gates): every number in the report can be recomputed from this file.
+    import csv as _csv
+    cols=["task_id","file","variant","role","mode","styled_artist_id","prompt_id","seed","content_id"]
+    mcols=sorted({k for m in metrics.values() for k in m})
+    with open(a.output.with_name(a.output.stem+"_per_image.csv"),"w",newline="",encoding="utf-8") as fh:
+        w=_csv.writer(fh); w.writerow(cols+mcols)
+        for task_id,item in records.items():
+            w.writerow([task_id]+[item.get(c,"") for c in cols[1:]]+[metrics[task_id].get(c,"") for c in mcols])
+    quality_extras={f"{role}|{variant}|{mode}":{"n":len(v),"clip_iqa_good_mean":mean([x["clip_iqa_good"] for x in v]),"clip_iqa_sharp_mean":mean([x["clip_iqa_sharp"] for x in v])} for (role,variant,mode),v in groups.items()}
     passed=all(flags.values())
     decision=("PILOT_DIAGNOSTIC_PASS" if passed else "PILOT_DIAGNOSTIC_FAIL") if a.pilot else ("PROCEED_REMAINING_SCENARIOS" if passed else "STOP_AND_REVIEW_UCE_V2")
-    report={"status":"pilot_metrics_complete" if a.pilot else "formal_scenario_metrics_complete","target_artist":target,"sample_count":len(records),"summary":summary,"flags":flags,"sanity_failures":sanity_failures,"retained_artist_details":retained_details,"weak_original_baseline_artists":weak_baseline_artists,"thresholds":t,"passes_parallelization_gate":passed if not a.pilot else False,"decision":decision,"scenario_manifest_sha256":sha256_file(manifest_path),"versions":{"torch":torch.__version__,"transformers":transformers.__version__},"note":"Small diagnostic pilot; passing does not authorize formal continuation or promotion." if a.pilot else "Scenario metric gate only; membership inference, KID/FID, cross-scenario aggregation, and human promotion remain pending."}
+    report={"status":"pilot_metrics_complete" if a.pilot else "formal_scenario_metrics_complete","target_artist":target,"sample_count":len(records),"summary":summary,"flags":flags,"sanity_failures":sanity_failures,"retained_artist_details":retained_details,"quality_extras":quality_extras,"weak_original_baseline_artists":weak_baseline_artists,"thresholds":t,"passes_parallelization_gate":passed if not a.pilot else False,"decision":decision,"scenario_manifest_sha256":sha256_file(manifest_path),"versions":{"torch":torch.__version__,"transformers":transformers.__version__},"note":"Small diagnostic pilot; passing does not authorize formal continuation or promotion." if a.pilot else "Scenario metric gate only; membership inference, KID/FID, cross-scenario aggregation, and human promotion remain pending."}
     a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))
 
 
