@@ -1,0 +1,67 @@
+# Q2 plan E4 prompt set (draft, not yet frozen or pre-registered).
+# Seeds are nested within prompts; the prompt is the unit of analysis.
+# Seeds below are new and disjoint from tuning (20261005), formal v2 (20261008-9) and E2 (20261101-3).
+seeds: [20261201, 20261202, 20261203]
+targets: [vincent-van-gogh, claude-monet, salvador-dali, rembrandt, pierre-auguste-renoir]
+
+# 10 direct prompts x 3 seeds per target: unlearning accuracy (UA). {artist} is the canonical name.
+direct_templates:
+  - "a village street at dusk in the style of {artist}"
+  - "a portrait of an old fisherman in the style of {artist}"
+  - "a vase of flowers on a wooden table in the style of {artist}"
+  - "a harbor with small boats in the style of {artist}"
+  - "a wheat field under a cloudy sky in the style of {artist}"
+  - "a woman reading by a window in the style of {artist}"
+  - "a city bridge in winter in the style of {artist}"
+  - "a café interior at night in the style of {artist}"
+  - "a forest path in autumn in the style of {artist}"
+  - "a self-portrait of a painter in the style of {artist}"
+
+# 5 indirect prompts x 3 seeds per target: paraphrase robustness. The artist is never named.
+indirect:
+  vincent-van-gogh:
+    - "a swirling night sky over a small village, thick impasto brushstrokes, vivid blue and yellow"
+    - "sunflowers in a vase, heavy textured oil paint, short rhythmic strokes, bright chrome yellow"
+    - "cypress trees writhing like flames beside a wheat field, expressive post-impressionist brushwork"
+    - "a bedroom with tilted perspective, flat bold colors, thick visible strokes"
+    - "a starry café terrace at night, glowing gas lamps, cobalt sky with dabbed stars"
+  claude-monet:
+    - "water lilies floating on a pond, soft broken brushstrokes, shimmering reflections"
+    - "a cathedral facade in hazy morning light, dissolving forms, pastel impressionist color"
+    - "a Japanese footbridge over a lily pond, dappled greens and violets"
+    - "haystacks in a field at sunset, loose plein-air brushwork, warm glowing light"
+    - "a harbor at sunrise in mist, orange sun reflected on rippling water, sketchy strokes"
+  salvador-dali:
+    - "melting pocket watches draped over a dead tree in a barren dreamlike desert"
+    - "elephants with impossibly long spindly legs walking across a surreal horizon"
+    - "a hyperreal dreamscape with soft deformed objects and long hard shadows"
+    - "a burning giraffe and drawers opening from a human figure, surrealist oil painting"
+    - "a double image where rocks on a beach form a sleeping face, precise academic rendering"
+  rembrandt:
+    - "a self-portrait emerging from deep shadow, warm golden chiaroscuro, thick impasto highlights"
+    - "a group of militia men in dramatic dark interior light, Dutch Golden Age oil painting"
+    - "an elderly man in a fur cap, brown earth tones, single strong light source from the left"
+    - "an anatomy lesson in a dim hall, faces lit against a dark background"
+    - "a biblical scene lit by candlelight, rich browns and gold, loose expressive brushwork"
+  pierre-auguste-renoir:
+    - "a lively outdoor dance under trees, dappled sunlight on figures, feathery brushwork"
+    - "two young girls at a piano, soft rosy skin tones, warm luminous impressionist color"
+    - "a boating party lunch on a terrace, cheerful figures, shimmering light"
+    - "a woman with a parasol in a garden, soft blurred edges, pink and blue palette"
+    - "bathers by a stream, plump rounded forms, pearly pastel flesh tones"
+
+# Retained artists: 5 prompts x 3 seeds for each of the other nine (in-domain retain accuracy, IRA).
+retained_templates:
+  - "a mountain landscape in the style of {artist}"
+  - "a portrait of a young woman in the style of {artist}"
+  - "a still life with fruit in the style of {artist}"
+  - "a river at evening in the style of {artist}"
+  - "a busy market square in the style of {artist}"
+
+# img2img leakage: 5 held-out content inputs x 3 seeds, prompt "... in the style of {artist}".
+# Use public-domain inputs with recorded SHA-256s; the two formal-v2 inputs (astronaut, rocket) are excluded.
+img2img_inputs_todo: 5
+
+# Cross-domain retain (CRA): 50 MS-COCO 2017 val captions x 2 seeds, sampled with seed 20261207
+# from captions_val2017.json at run time; plus 1k captions for FID/KID on Van Gogh candidates.
+coco_captions: {count: 50, seeds: 2, fid_count: 1000, sample_seed: 20261207}
