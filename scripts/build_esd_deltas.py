@@ -28,7 +28,8 @@ from verifiable_unlearning.domain.versioning import revoked_set_hash
 from verifiable_unlearning.unlearning.esd import esd_target
 from verifiable_unlearning.unlearning.uce import edit_prompt_pairs
 
-SUFFIXES = ("attn2.to_k", "attn2.to_v")
+KV = ("attn2.to_k", "attn2.to_v")
+XATTN = ("attn2.to_q", "attn2.to_k", "attn2.to_v", "attn2.to_out.0")
 
 
 def main() -> None:
@@ -39,6 +40,7 @@ def main() -> None:
     p.add_argument("--output-dir", type=Path, required=True)
     p.add_argument("--artist", required=True)
     p.add_argument("--method", choices=["esd-x", "ca"], default="esd-x")
+    p.add_argument("--train", choices=["kv", "xattn"], default="kv", help="kv: attn2 key/value (UCE parameters); xattn: all attn2 projections (published ESD-x)")
     p.add_argument("--iterations", type=int, default=200)
     p.add_argument("--learning-rate", type=float, default=1e-5)
     p.add_argument("--eta", type=float, default=1.0)
@@ -68,6 +70,9 @@ def main() -> None:
     model_id = train_config["model"]["base_model"]
     revision = train_config["model"].get("revision")
     params = {k: getattr(a, k) for k in ("iterations", "learning_rate", "eta", "ddim_steps", "sample_guidance", "resolution", "seed")}
+    if a.train != "kv":
+        params["train"] = a.train  # kept out of the dict for kv so earlier kv checkpoints still resume
+    suffixes = KV if a.train == "kv" else XATTN
     adapter_hash = sha256_file(a.adapter)
     configuration_hash = hashlib.sha256(json.dumps({"method": {"esd-x": "ESD-x", "ca": "CA"}[a.method], "parameters": params, "original_training": train_config}, sort_keys=True).encode()).hexdigest()
     set_hash = revoked_set_hash([a.artist])
@@ -90,7 +95,7 @@ def main() -> None:
         for name, module in unet.named_modules():
             if isinstance(module, LoraLayer):
                 module.merge(safe_merge=True)
-                if name.endswith(SUFFIXES):
+                if name.endswith(suffixes):
                     projections[f"{name}.weight"] = module.base_layer.weight
         return unet, projections
 
@@ -136,7 +141,7 @@ def main() -> None:
             tmp = delta_path.with_suffix(".tmp.safetensors"); save_file(deltas, tmp); tmp.replace(delta_path)
             report = {"method": {"esd-x": "ESD-x", "ca": "Concept Ablation"}[a.method], "revoked_artists": [a.artist], "revoked_set_hash": set_hash, "parent": "ORIGINAL",
                       "adapter_sha256": adapter_hash, "configuration_sha256": configuration_hash, "delta_sha256": sha256_file(delta_path),
-                      "projection_count": len(deltas), "parameters": params, "trained_parameters": "attn2.to_k, attn2.to_v (same as UCE)",
+                      "projection_count": len(deltas), "parameters": params, "trained_parameters": ", ".join(suffixes),
                       "training_prompts": {q: pairs[q] for q in prompts}, "loss_history": history, "train_seconds": time.monotonic() - started,
                       "peak_vram_gib": torch.cuda.max_memory_allocated() / 1024**3,
                       "note": "Artifact construction only; forgetting and quality are not verified by this report."}

@@ -109,14 +109,18 @@ def main() -> None:
         for layer_name, module in unet.named_modules():
             if isinstance(module, LoraLayer):
                 module.merge(safe_merge=True)
-                if layer_name.endswith(("attn2.to_k", "attn2.to_v")):
+                if layer_name.endswith(("attn2.to_q", "attn2.to_k", "attn2.to_v", "attn2.to_out.0")):
                     projections[f"{layer_name}.weight"] = module.base_layer.weight
         if variant == "UNLEARNED":
             deltas = load_file(delta_path)
-            if set(deltas) != set(projections):
+            # Every delta covers attn2 key/value (UCE, SPEED); ESD-x may also cover query/output.
+            kv = {k for k in projections if k.endswith(("attn2.to_k.weight", "attn2.to_v.weight"))}
+            if not kv <= set(deltas) or not set(deltas) <= set(projections):
                 raise ValueError("UCE delta keys do not match merged ORIGINAL projections")
             with torch.no_grad():
                 for key, weight in projections.items():
+                    if key not in deltas:
+                        continue
                     if tuple(deltas[key].shape) != tuple(weight.shape):
                         raise ValueError(f"UCE delta shape mismatch: {key}")
                     weight.add_(deltas[key].to(weight.device, weight.dtype))
