@@ -1,0 +1,22 @@
+{
+ "n_images": 300,
+ "accuracy": 0.77,
+ "macro_f1": 0.7662925573237425,
+ "per_artist_recall": {
+  "camille-pissarro": 0.7333333333333333,
+  "claude-monet": 0.6666666666666666,
+  "henri-matisse": 0.8,
+  "marc-chagall": 0.9,
+  "pablo-picasso": 0.6333333333333333,
+  "paul-cezanne": 0.8333333333333334,
+  "pierre-auguste-renoir": 0.9666666666666667,
+  "rembrandt": 0.5333333333333333,
+  "salvador-dali": 0.6666666666666666,
+  "vincent-van-gogh": 0.9666666666666667
+ },
+ "mean_p_named": 0.6506422162637675,
+ "mean_clip_iqa_good": 0.6199368113776048,
+ "bar": "macro_f1 >= 0.6 (Q2 plan E2)",
+ "meets_bar": true,
+ "_note": "Transcribed from Drive results/q2_upgrade/e2_original_generated/e2_probe_validation.json (Colab T4 run, 2026-12-07). Per-image CSV and the 300 images remain on Drive."
+}
