@@ -1,0 +1,24 @@
+{
+  "bootstrap_resamples": 10000,
+  "seed": 20261207,
+  "results": {
+    "ESD-x VG": {
+      "original_score": 0.6745045727019524,
+      "unlearned_score": 0.3823662011424326,
+      "reference_score": 0.6709356193918756,
+      "reference_ci95": [
+        0.5082284097627273,
+        0.9685163195809903
+      ],
+      "unlearned_vs_reference_interval": "below (over-forgetting)",
+      "difference_unlearned_minus_reference": -0.28856941824944304,
+      "difference_ci95": [
+        -0.6530249470759337,
+        0.01565878654228703
+      ],
+      "fixed_gate_ratio": 0.5668845203090879,
+      "clusters": 5,
+      "target_images_per_variant": 10
+    }
+  }
+}
