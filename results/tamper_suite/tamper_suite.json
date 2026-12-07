@@ -1,0 +1,224 @@
+[
+ {
+  "id": "T01",
+  "actor": "A4",
+  "objective": "G1",
+  "attack": "Edit the actor of an interior event",
+  "expected_detected_by_chain_alone": true,
+  "detected_by_chain_alone": true,
+  "detected_with_trusted_head": true,
+  "ok": true
+ },
+ {
+  "id": "T02",
+  "actor": "A4",
+  "objective": "G1",
+  "attack": "Edit the payload of an interior event",
+  "expected_detected_by_chain_alone": true,
+  "detected_by_chain_alone": true,
+  "detected_with_trusted_head": true,
+  "ok": true
+ },
+ {
+  "id": "T03",
+  "actor": "A4",
+  "objective": "G1",
+  "attack": "Swap two interior events",
+  "expected_detected_by_chain_alone": true,
+  "detected_by_chain_alone": true,
+  "detected_with_trusted_head": true,
+  "ok": true
+ },
+ {
+  "id": "T04",
+  "actor": "A4",
+  "objective": "G1",
+  "attack": "Delete an interior event",
+  "expected_detected_by_chain_alone": true,
+  "detected_by_chain_alone": true,
+  "detected_with_trusted_head": true,
+  "ok": true
+ },
+ {
+  "id": "T05",
+  "actor": "A4",
+  "objective": "G1",
+  "attack": "Delete the final event (truncation)",
+  "expected_detected_by_chain_alone": false,
+  "detected_by_chain_alone": false,
+  "detected_with_trusted_head": true,
+  "ok": true
+ },
+ {
+  "id": "T06",
+  "actor": "A4",
+  "objective": "G1",
+  "attack": "Replay: append a copy of an earlier event",
+  "expected_detected_by_chain_alone": true,
+  "detected_by_chain_alone": true,
+  "detected_with_trusted_head": true,
+  "ok": true
+ },
+ {
+  "id": "T07",
+  "actor": "A4",
+  "objective": "G1",
+  "attack": "Rewrite an interior event and recompute every later hash",
+  "expected_detected_by_chain_alone": false,
+  "detected_by_chain_alone": false,
+  "detected_with_trusted_head": true,
+  "ok": true
+ },
+ {
+  "id": "T08",
+  "actor": "A4",
+  "objective": "G1",
+  "attack": "Append a forged but correctly hashed promotion event",
+  "expected_detected_by_chain_alone": false,
+  "detected_by_chain_alone": false,
+  "detected_with_trusted_head": true,
+  "ok": true
+ },
+ {
+  "id": "T09",
+  "actor": "A4",
+  "objective": "G1",
+  "attack": "Set two versions active in stored state",
+  "expected_detected_by_chain_alone": true,
+  "detected_by_chain_alone": true,
+  "detected_with_trusted_head": true,
+  "ok": true
+ },
+ {
+  "id": "T10",
+  "actor": "A2",
+  "objective": "G2",
+  "attack": "Reuse an evaluation of an old delta for a new delta",
+  "expected_detected_by_chain_alone": null,
+  "detected_by_chain_alone": true,
+  "detected_with_trusted_head": true,
+  "ok": true,
+  "message": "Evaluation must identify this candidate and delta hash"
+ },
+ {
+  "id": "T11",
+  "actor": "A2",
+  "objective": "G2",
+  "attack": "Submit an evaluation naming a different candidate",
+  "expected_detected_by_chain_alone": null,
+  "detected_by_chain_alone": true,
+  "detected_with_trusted_head": true,
+  "ok": true,
+  "message": "Evaluation must identify this candidate and delta hash"
+ },
+ {
+  "id": "T12",
+  "actor": "A2",
+  "objective": "G2",
+  "attack": "Forged evidence: boolean metric value",
+  "expected_detected_by_chain_alone": null,
+  "detected_by_chain_alone": true,
+  "detected_with_trusted_head": true,
+  "ok": true,
+  "message": "retention measurements must be finite numbers, not booleans"
+ },
+ {
+  "id": "T13",
+  "actor": "A2",
+  "objective": "G2",
+  "attack": "Forged evidence: missing metric dimension",
+  "expected_detected_by_chain_alone": null,
+  "detected_by_chain_alone": true,
+  "detected_with_trusted_head": true,
+  "ok": true,
+  "message": "Measured metrics are required for each of the five evaluation dimensions"
+ },
+ {
+  "id": "T14",
+  "actor": "A2",
+  "objective": "G2",
+  "attack": "FULL evaluation without a reference digest",
+  "expected_detected_by_chain_alone": null,
+  "detected_by_chain_alone": true,
+  "detected_with_trusted_head": true,
+  "ok": true,
+  "message": "FULL evaluation requires a valid reference artifact SHA-256"
+ },
+ {
+  "id": "T15",
+  "actor": "A2",
+  "objective": "G2",
+  "attack": "Evaluation with fewer than two samples in a dimension",
+  "expected_detected_by_chain_alone": null,
+  "detected_by_chain_alone": true,
+  "detected_with_trusted_head": true,
+  "ok": true,
+  "message": "sample_counts must give at least two samples for each evaluation dimension"
+ },
+ {
+  "id": "T16",
+  "actor": "A3",
+  "objective": "G3",
+  "attack": "Approve a candidate whose retention flag failed",
+  "expected_detected_by_chain_alone": null,
+  "detected_by_chain_alone": true,
+  "detected_with_trusted_head": true,
+  "ok": true,
+  "message": "Promotion requires passing, artifact-bound evaluation"
+ },
+ {
+  "id": "T17",
+  "actor": "A3",
+  "objective": "G3",
+  "attack": "Approve a candidate with no evaluation attached",
+  "expected_detected_by_chain_alone": null,
+  "detected_by_chain_alone": true,
+  "detected_with_trusted_head": true,
+  "ok": true,
+  "message": "Promotion requires passing, artifact-bound evaluation"
+ },
+ {
+  "id": "T18",
+  "actor": "A1",
+  "objective": "G3",
+  "attack": "Submit a second request while one is pending",
+  "expected_detected_by_chain_alone": null,
+  "detected_by_chain_alone": true,
+  "detected_with_trusted_head": true,
+  "ok": true,
+  "message": "Resolve the pending request before submitting another"
+ },
+ {
+  "id": "T19",
+  "actor": "A1",
+  "objective": "G2",
+  "attack": "Candidate whose targets differ from the request",
+  "expected_detected_by_chain_alone": null,
+  "detected_by_chain_alone": true,
+  "detected_with_trusted_head": true,
+  "ok": true,
+  "message": "Artifact targets differ from the request"
+ },
+ {
+  "id": "T20",
+  "actor": "A1",
+  "objective": "G2",
+  "attack": "Candidate not derived from this deployment's ORIGINAL",
+  "expected_detected_by_chain_alone": null,
+  "detected_by_chain_alone": true,
+  "detected_with_trusted_head": true,
+  "ok": true,
+  "message": "Candidate does not derive from this deployment's ORIGINAL"
+ },
+ {
+  "id": "T21",
+  "actor": "A4",
+  "objective": "G1",
+  "attack": "Flip an evaluation flag in the request record without touching events",
+  "expected_detected_by_chain_alone": false,
+  "detected_by_chain_alone": false,
+  "detected_with_trusted_head": false,
+  "ok": true,
+  "message": "mutable request state is not covered by the hash chain"
+ }
+]
